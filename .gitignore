@@ -4,6 +4,7 @@
 dist
 tmp
 out-tsc
+.env
 
 # dependencies
 node_modules
@@ -48,3 +49,8 @@ Thumbs.db
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
+.angular
+
+__screenshots__/
+
+/generated/prisma

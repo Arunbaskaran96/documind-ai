@@ -1,0 +1,63 @@
+/**
+ * This is not a production server yet!
+ * This is only a minimal backend to get started.
+ */
+
+import express from 'express';
+import * as path from 'path';
+import { prisma } from './prisma/prisma.service';
+import authRoutes from './auth/auth.routes';
+
+const app = express();
+
+//Middlewares
+app.use(express.json());
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
+
+//routes starts here
+app.get('/api', (req, res) => {
+  res.send({ message: 'Welcome to api!' });
+});
+
+app.get('/api/db-check', async (req, res) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`;
+    res.send({ message: 'Database connection successful' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send({ message: 'Database connection failed' });
+  }
+});
+
+// Auth Routes
+app.use('/api/auth', authRoutes);
+
+//routes end here
+
+const port = process.env.PORT || 3000;
+const server = app.listen(port, async (error?: Error) => {
+  // A failed listen also reaches the 'error' listener below
+  if (error) {
+    return;
+  }
+  console.log(`Listening at http://localhost:${port}/api`);
+  // Set when Nx waits for this server to be ready
+  if (process.env.NX_READY_SIGNAL_SOCKET) {
+    try {
+      // Function keeps TypeScript and bundlers from rewriting or bundling the import
+      const load = new Function('s', 'return import(s)') as (
+        s: string,
+      ) => Promise<{ emitReadySignal(server: unknown): boolean }>;
+      (await load('@nx/js/ready-signal')).emitReadySignal(server);
+    } catch {
+      // @nx/js isn't installed
+    }
+  }
+});
+server.on('error', (error) => {
+  console.error(error);
+  // Errors after listen, such as a failed accept, leave the server running
+  if (!server.listening) {
+    process.exit(1);
+  }
+});

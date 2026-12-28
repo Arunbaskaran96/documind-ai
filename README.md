@@ -1,86 +1,174 @@
-# New Nx Repository
+# DocuMind AI
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+**AI-Powered Document Intelligence Platform**
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+DocuMind AI is a full-stack application that helps users understand and interact with their PDF documents using Artificial Intelligence.
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/docs/technologies/typescript/introduction?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+Upload documents, generate summaries, and ask questions about document contents with AI-generated answers supported by page references.
 
-## Generate a library
+## Features
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+### Authentication
+
+- User registration and login.
+- Secure password hashing.
+- JWT-based authentication.
+- Refresh-token-based session management (planned).
+
+### Document Management
+
+- PDF upload and management.
+- Private document storage.
+- PDF text extraction.
+- Document search and organization.
+
+### AI Document Intelligence
+
+- AI-powered document summaries.
+- Natural-language document Q&A.
+- Retrieval-Augmented Generation (RAG).
+- Context-based answers with page references.
+
+## Technology Stack
+
+| Layer          | Technology            |
+| -------------- | --------------------- |
+| Frontend       | Angular 22            |
+| Language       | TypeScript            |
+| Styling        | SCSS                  |
+| Backend        | Node.js, Express      |
+| Database       | PostgreSQL            |
+| ORM            | Prisma 7              |
+| Validation     | Zod                   |
+| Authentication | JWT, bcrypt           |
+| Workspace      | Nx Monorepo           |
+| AI             | LLMs, Embeddings, RAG |
+
+## Project Structure
+
+```text
+documind-ai/
+├── apps/
+│   ├── web/                 # Angular frontend
+│   ├── web-e2e/             # Frontend E2E tests
+│   ├── api/                 # Express backend
+│   └── api-e2e/             # Backend E2E tests
+├── prisma/
+│   ├── schema.prisma
+│   └── migrations/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE_SCHEMA.md
+│   ├── API_SPECIFICATION.md
+│   └── DEVELOPMENT_ROADMAP.md
+├── .github/
+│   └── skills/
+│       └── copilot-instructions.md
+└── README.md
 ```
 
-## Run tasks
+## Prerequisites
 
-To build the library use:
+- Node.js 22
+- npm
+- PostgreSQL
+- Git
 
-```sh
-npx nx run pkg1:build
+## Local Development Setup
+
+### 1. Clone the repository
+
+```bash
+git clone <repository-url>
+cd documind-ai
 ```
 
-To run any task with Nx use:
+### 2. Install dependencies
 
-```sh
-npx nx run <project-name>:<target>
+```bash
+npm install
 ```
 
-These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+### 3. Configure environment variables
 
-[More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Create or update `.env` in the project root.
 
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/documind_ai?schema=public"
+JWT_ACCESS_SECRET="your-secure-secret"
 ```
 
-Pass `--dry-run` to see what would happen without actually releasing the library.
+Never commit `.env` or expose secrets in source control.
 
-[Learn more about Nx release &raquo;](https://nx.dev/docs/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### 4. Run database migrations
 
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
-
-```sh
-npx nx sync
+```bash
+npx prisma migrate dev
+npx prisma generate
 ```
 
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
+### 5. Start the Angular application
 
-```sh
-npx nx sync:check
+```bash
+npx nx serve web
 ```
 
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
+Frontend:
 
-## Install Nx Console
+`http://localhost:4200`
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+### 6. Start the Express API
 
-[Install Nx Console &raquo;](https://nx.dev/docs/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+In another terminal:
 
-## 🔗 Learn More
+```bash
+npx nx serve api
+```
 
-- [Nx Documentation](https://nx.dev/docs)
-- [Crafting Your Workspace Tutorial](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace)
-- [Module Boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
-- [Releasing Packages](https://nx.dev/docs/features/manage-releases)
-- [Nx Plugins](https://nx.dev/docs/concepts/nx-plugins)
-- [Nx Cloud](https://nx.dev/nx-cloud)
+Backend:
 
-## 💬 Community
+`http://localhost:3000`
 
-Join the Nx community:
+API base URL:
 
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+`http://localhost:3000/api`
+
+## Current Development Status
+
+| Area                     | Status      |
+| ------------------------ | ----------- |
+| Nx workspace             | Completed   |
+| Angular application      | Created     |
+| Express application      | Created     |
+| PostgreSQL integration   | Working     |
+| Prisma setup             | Completed   |
+| User registration        | Working     |
+| Login                    | Working     |
+| JWT middleware           | Working     |
+| Protected profile API    | Working     |
+| Refresh-token management | In progress |
+| Angular authentication   | Pending     |
+| Document management      | Pending     |
+| PDF extraction           | Pending     |
+| AI integration           | Pending     |
+| RAG pipeline             | Pending     |
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Database Schema](docs/DATABASE_SCHEMA.md)
+- [API Specification](docs/API_SPECIFICATION.md)
+- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [GitHub Copilot Instructions](.github/skills/copilot-instructions.md)
+
+## Development Philosophy
+
+DocuMind AI is being developed incrementally with an emphasis on:
+
+- Scalable architecture.
+- Secure authentication.
+- Maintainable Angular code.
+- Clean backend design.
+- Reliable document processing.
+- Grounded AI responses.
+- Testing and production readiness.
