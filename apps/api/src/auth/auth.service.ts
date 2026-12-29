@@ -1,8 +1,25 @@
 import { prisma } from '../prisma/prisma.service';
+import {
+  createSession,
+  rotateSession,
+  revokeSession,
+} from '../sessions/session.service';
 import type { LoginInput, RegisterInput } from './auth.schema';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import 'dotenv/config';
+
+const generateAccessToken = (userId: string) => {
+  const secret = process.env.JWT_ACCESS_SECRET;
+
+  if (!secret) {
+    throw new Error('JWT_ACCESS_SECRET is not configured');
+  }
+
+  return jwt.sign({ sub: userId }, secret, {
+    expiresIn: '15m',
+  });
+};
 
 export const addUser = async (input: RegisterInput) => {
   const isUserExists = await prisma.user.findUnique({
@@ -42,7 +59,7 @@ export const loginUser = async (data: LoginInput) => {
   });
 
   if (!user) {
-    throw new Error('User is not found');
+    throw new Error('INVALID_CREDENTIALS');
   }
 
   const isPasswordValid = await bcrypt.compare(
@@ -54,9 +71,8 @@ export const loginUser = async (data: LoginInput) => {
     throw new Error('INVALID_CREDENTIALS');
   }
 
-  const token = jwt.sign({ sub: user.id }, process.env.JWT_ACCESS_SECRET!, {
-    expiresIn: '15m',
-  });
+  const token = generateAccessToken(user.id);
+  const session = await createSession(user.id);
 
   return {
     user: {
@@ -66,5 +82,41 @@ export const loginUser = async (data: LoginInput) => {
       createdAt: user.createdAt,
     },
     token,
+    sessionId: session.id,
+    refreshToken: session.refreshToken,
   };
 };
+
+export const refreshUser = async (refreshToken: string) => {
+  const session = await rotateSession(refreshToken);
+
+  if (!session) {
+    throw new Error('INVALID_REFRESH_TOKEN');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: {
+      id: session.userId,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      createdAt: true,
+    },
+  });
+
+  if (!user) {
+    throw new Error('USER_NOT_FOUND');
+  }
+
+  return {
+    user,
+    token: generateAccessToken(user.id),
+    sessionId: session.id,
+    refreshToken: session.refreshToken,
+  };
+};
+
+export const logoutUser = (refreshToken: string) =>
+  revokeSession(refreshToken);

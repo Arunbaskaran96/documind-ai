@@ -1,16 +1,28 @@
 import { Router } from 'express';
+import { AppError } from '../app/app-error';
 import { loginSchema, registerSchema } from './auth.schema';
-import { addUser, loginUser } from './auth.service';
+import {
+  addUser,
+  loginUser,
+  logoutUser,
+  refreshUser,
+} from './auth.service';
 
 const router = Router();
+const REFRESH_COOKIE_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
-router.post('/register', async (req, res) => {
-  console.log(req.body);
+const getRefreshCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax' as const,
+  path: '/api/auth',
+});
+
+router.post('/register', async (req, res, next) => {
   // 1. Validate the incoming request
   const result = registerSchema.safeParse(req.body);
 
   if (!result.success) {
-    console.log(result);
     return res.status(400).json({
       message: 'Validation failed',
       errors: result.error,
@@ -28,9 +40,9 @@ router.post('/register', async (req, res) => {
   } catch (error) {
     // Handle duplicate email detected by our service
     if (error instanceof Error && error.message === 'User already exists') {
-      return res.status(409).json({
-        message: 'An account with this email already exists',
-      });
+      return next(
+        new AppError('An account with this email already exists', 409),
+      );
     }
     // 3. Handle duplicate email
     if (
@@ -39,21 +51,16 @@ router.post('/register', async (req, res) => {
       'code' in error &&
       error.code === 'P2002'
     ) {
-      return res.status(409).json({
-        message: 'An account with this email already exists',
-      });
+      return next(
+        new AppError('An account with this email already exists', 409),
+      );
     }
 
-    // 4. Handle unexpected errors
-    console.error('Registration failed:', error);
-
-    return res.status(500).json({
-      message: 'Unable to create account',
-    });
+    return next(error);
   }
 });
 
-router.post('/login', async (req, res) => {
+router.post('/login', async (req, res, next) => {
   // 1. Validate login input
   const validateResult = loginSchema.safeParse(req.body);
 
@@ -66,31 +73,77 @@ router.post('/login', async (req, res) => {
 
   try {
     // 2. Authenticate user and generate JWT
-    const result = await loginUser(validateResult.data);
+    const { refreshToken, user, token } = await loginUser(validateResult.data);
+    res.cookie('refreshToken', refreshToken, {
+      ...getRefreshCookieOptions(),
+      maxAge: REFRESH_COOKIE_MAX_AGE,
+    });
 
     return res.status(200).json({
       message: 'Login successful',
-      ...result,
+      user,
+      token,
     });
   } catch (error) {
     // 3. Invalid email or password
     if (error instanceof Error && error.message === 'INVALID_CREDENTIALS') {
-      return res.status(401).json({
-        message: 'Invalid email or password',
-      });
+      return next(new AppError('Invalid email or password', 401));
     }
 
-    if (error instanceof Error && error.message === 'User is not found') {
-      return res.status(401).json({
-        message: 'User is not found',
-      });
-    }
+    return next(error);
+  }
+});
 
-    console.error('Login failed:', error);
+router.post('/refresh', async (req, res, next) => {
+  const refreshToken = req.cookies?.refreshToken;
 
-    return res.status(500).json({
-      message: 'Unable to log in',
+  if (typeof refreshToken !== 'string') {
+    return next(new AppError('Invalid or expired refresh token', 401));
+  }
+
+  try {
+    const result = await refreshUser(refreshToken);
+
+    res.cookie('refreshToken', result.refreshToken, {
+      ...getRefreshCookieOptions(),
+      maxAge: REFRESH_COOKIE_MAX_AGE,
     });
+
+    return res.status(200).json({
+      message: 'Token refreshed successfully',
+      user: result.user,
+      token: result.token,
+    });
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.message === 'INVALID_REFRESH_TOKEN' ||
+        error.message === 'USER_NOT_FOUND')
+    ) {
+      res.clearCookie('refreshToken', getRefreshCookieOptions());
+
+      return next(new AppError('Invalid or expired refresh token', 401));
+    }
+
+    return next(error);
+  }
+});
+
+router.post('/logout', async (req, res, next) => {
+  const refreshToken = req.cookies?.refreshToken;
+
+  try {
+    if (typeof refreshToken === 'string') {
+      await logoutUser(refreshToken);
+    }
+
+    res.clearCookie('refreshToken', getRefreshCookieOptions());
+
+    return res.status(200).json({
+      message: 'Logged out successfully',
+    });
+  } catch (error) {
+    return next(error);
   }
 });
 
