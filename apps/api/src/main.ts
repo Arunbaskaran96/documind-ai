@@ -7,11 +7,16 @@ import express from 'express';
 import * as path from 'path';
 import { prisma } from './prisma/prisma.service';
 import authRoutes from './auth/auth.routes';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import { errorMiddleware } from './middleware/error.middleware';
 
 const app = express();
 
 //Middlewares
+app.use(cors({ origin: 'http://localhost:4200', credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 //routes starts here
@@ -24,13 +29,17 @@ app.get('/api/db-check', async (req, res) => {
     await prisma.$queryRaw`SELECT 1`;
     res.send({ message: 'Database connection successful' });
   } catch (err) {
-    console.error(err);
+    console.error(
+      'Database connection check failed:',
+      err instanceof Error ? err.name : 'Unknown error',
+    );
     res.status(500).send({ message: 'Database connection failed' });
   }
 });
 
 // Auth Routes
 app.use('/api/auth', authRoutes);
+app.use(errorMiddleware);
 
 //routes end here
 
@@ -55,7 +64,7 @@ const server = app.listen(port, async (error?: Error) => {
   }
 });
 server.on('error', (error) => {
-  console.error(error);
+  console.error('API server error:', error.name);
   // Errors after listen, such as a failed accept, leave the server running
   if (!server.listening) {
     process.exit(1);
