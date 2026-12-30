@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.project-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.project-content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .project-layout {
+    flex-direction: column;
+  }
+}

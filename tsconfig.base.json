@@ -5,7 +5,7 @@
     "emitDeclarationOnly": false,
     "importHelpers": true,
     "isolatedModules": true,
-    "lib": ["es2022","dom"],
+    "lib": ["es2022", "dom"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "noEmitOnError": true,
@@ -18,6 +18,10 @@
     "target": "es2022",
     "customConditions": ["@org/source"],
     "noUncheckedSideEffectImports": false,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": {
+      "@org/ui": ["./libs/shared/ui/src/index.ts"],
+      "@org/shared-ui": ["./shared/src/index.ts"]
+    }
   }
 }
