@@ -1,0 +1,398 @@
+<main class="login-shell">
+  <aside class="brand-panel" aria-labelledby="brand-headline">
+    <a class="brand" href="/login" aria-label="DocuMind AI home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M9 5.5h9l5 5V26H9V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M18 5.5v5h5M13 16h6M13 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="m25.5 15 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" fill="#7DD3FC" />
+        </svg>
+      </span>
+      <span>DocuMind <strong>AI</strong></span>
+    </a>
+
+    <div class="brand-copy">
+      <p class="eyebrow"><span></span> DOCUMENT INTELLIGENCE</p>
+      <h1 id="brand-headline">
+        Your documents,<br />
+        <span>finally understood.</span>
+      </h1>
+      <p class="brand-description">
+        Turn dense files into clear answers. One thoughtful workspace for
+        everything you need to know.
+      </p>
+    </div>
+
+    <div class="document-art" aria-hidden="true">
+      <svg class="art-illustration" viewBox="0 0 420 300" fill="none">
+        <ellipse cx="210" cy="158" rx="186" ry="112" stroke="#9CC8F4" stroke-opacity=".14" />
+        <ellipse cx="210" cy="158" rx="150" ry="128" stroke="#9CC8F4" stroke-opacity=".1"
+          transform="rotate(32 210 158)" />
+        <rect x="72" y="37" width="220" height="216" rx="14" fill="url(#paper)" stroke="#D5E2F1" />
+        <rect x="91" y="58" width="31" height="31" rx="8" fill="#E8F0FC" />
+        <path d="M101 64h10l6 6v14h-16V64Z" stroke="#3C72BD" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M111 64v6h6" stroke="#3C72BD" stroke-width="1.5" />
+        <text x="132" y="77" fill="#53647B" font-size="11" font-weight="600">
+          Quarterly report.pdf
+        </text>
+        <path d="M94 111h171M94 126h129M94 141h178M94 156h91" stroke="#DCE5EF" stroke-linecap="round"
+          stroke-width="5" />
+        <rect x="93" y="169" width="142" height="17" rx="4" fill="#DCEAFF" />
+        <path d="M94 199h166M94 214h113" stroke="#DCE5EF" stroke-linecap="round" stroke-width="5" />
+        <rect x="185" y="166" width="208" height="80" rx="13" fill="white" stroke="#C0D8F2" />
+        <rect x="198" y="180" width="26" height="26" rx="8" fill="#EDF3FF" />
+        <path d="m211 184 2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" fill="#386FD1" />
+        <text x="234" y="190" fill="#7790AD" font-size="8" font-weight="700" letter-spacing="1">
+          AI INSIGHT
+        </text>
+        <text x="234" y="207" fill="#263B58" font-size="10" font-weight="700">
+          Revenue grew 18% this quarter
+        </text>
+        <text x="234" y="225" fill="#7B8DA4" font-size="8">
+          Source · page 4
+        </text>
+        <circle cx="380" cy="183" r="8" fill="#DCF7EE" />
+        <path d="m376 183 3 3 5-6" stroke="#168A72" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+        <defs>
+          <linearGradient id="paper" x1="182" y1="37" x2="182" y2="253" gradientUnits="userSpaceOnUse">
+            <stop stop-color="white" />
+            <stop offset="1" stop-color="#F3F7FC" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <p class="brand-footnote">Clarity starts with the right question.</p>
+  </aside>
+
+  <section class="form-panel" [attr.aria-labelledby]="
+      activeTab() === 'sign-in' ? 'login-heading' : 'register-heading'
+    ">
+    <div class="mobile-brand" aria-label="DocuMind AI">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M9 5.5h9l5 5V26H9V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          <path d="M18 5.5v5h5M13 16h6M13 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          <path d="m25.5 15 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" fill="#2563EB" />
+        </svg>
+      </span>
+      <span>DocuMind <strong>AI</strong></span>
+    </div>
+
+    <div class="form-card">
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button class="auth-tab" [class.active]="activeTab() === 'sign-in'" id="sign-in-tab" type="button" role="tab"
+          [attr.aria-selected]="activeTab() === 'sign-in'" aria-controls="sign-in-panel" (click)="selectTab('sign-in')">
+          Sign in
+        </button>
+        <button class="auth-tab" [class.active]="activeTab() === 'create-account'" id="create-account-tab" type="button"
+          role="tab" [attr.aria-selected]="activeTab() === 'create-account'" aria-controls="register-panel"
+          (click)="selectTab('create-account')">
+          Create account
+        </button>
+      </div>
+
+      @if (activeTab() === 'sign-in') {
+      <div id="sign-in-panel" role="tabpanel" aria-labelledby="sign-in-tab">
+        <header class="form-heading">
+          <p class="welcome-label">WELCOME BACK</p>
+          <h2 id="login-heading">Sign in to your workspace</h2>
+          <p>Enter your details to continue to DocuMind AI.</p>
+        </header>
+
+        <form (submit)="onSubmit($event)" novalidate>
+          <div class="field-group">
+            <label for="email">Work email</label>
+            <div class="input-wrap" [class.invalid]="
+                loginForm.email().touched() &&
+                loginForm.email().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <input id="email" type="email" [formField]="loginForm.email" placeholder="you@company.com"
+                autocomplete="email" aria-describedby="email-error" [attr.aria-invalid]="
+                  loginForm.email().touched() &&
+                  loginForm.email().invalid()
+                " />
+            </div>
+            @if (
+            loginForm.email().touched() &&
+            loginForm.email().errors()[0]?.kind === 'required'
+            ) {
+            <p class="field-error" id="email-error" role="alert">
+              Enter your email address.
+            </p>
+            } @else if (
+            loginForm.email().touched() &&
+            loginForm.email().errors()[0]?.kind === 'email'
+            ) {
+            <p class="field-error" id="email-error" role="alert">
+              Enter a valid email address.
+            </p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="password">Password</label>
+            <div class="input-wrap password-wrap" [class.invalid]="
+                loginForm.password().touched() &&
+                loginForm.password().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M10 12v2" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+              <input id="password" [type]="passwordVisible() ? 'text' : 'password'" [formField]="loginForm.password"
+                placeholder="Enter your password" autocomplete="current-password" aria-describedby="password-error"
+                [attr.aria-invalid]="
+                  loginForm.password().touched() &&
+                  loginForm.password().invalid()
+                " />
+              <button class="visibility-toggle" type="button" [attr.aria-label]="
+                  passwordVisible() ? 'Hide password' : 'Show password'
+                " [attr.aria-pressed]="passwordVisible()" (click)="togglePasswordVisibility()">
+                @if (passwordVisible()) {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 3 17 17M8.2 8.2a2.5 2.5 0 0 0 3.6 3.6M7 4.5A8.8 8.8 0 0 1 10 4c4.2 0 7.3 3.3 8 6-.3 1.2-1.1 2.4-2.2 3.4M5.2 5.2C3.4 6.3 2.4 8 2 10c.7 2.7 3.8 6 8 6 1 0 1.9-.2 2.7-.5"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                } @else {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M2 10s2.8-5.5 8-5.5 8 5.5 8 5.5-2.8 5.5-8 5.5S2 10 2 10Z" stroke="currentColor"
+                    stroke-width="1.5" />
+                  <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                }
+              </button>
+            </div>
+            @if (
+            loginForm.password().touched() &&
+            loginForm.password().errors()[0]?.kind === 'required'
+            ) {
+            <p class="field-error" id="password-error" role="alert">
+              Enter your password.
+            </p>
+            }
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label" for="keep-logged-in">
+              <input id="keep-logged-in" type="checkbox" [formField]="loginForm.keepLoggedIn" />
+              <span class="custom-checkbox" aria-hidden="true"></span>
+              <span>Keep me logged in</span>
+            </label>
+            <button class="text-link" type="button" aria-disabled="true">
+              Forgot password?
+            </button>
+          </div>
+
+          <button class="primary-button" type="submit" [disabled]="isLoginButtonDisabled()">
+            <span>Sign in</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- TODO -->
+        <!-- 
+        <div class="divider"><span>or continue with</span></div>
+
+        <div class="social-buttons">
+          <button class="social-button" type="button" aria-label="Continue with Google (not available yet)"
+            aria-disabled="true">
+            <span class="google-mark" aria-hidden="true">G</span>
+            <span>Google</span>
+          </button>
+          <button class="social-button" type="button" aria-label="Continue with Microsoft (not available yet)"
+            aria-disabled="true">
+            <svg class="microsoft-mark" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="#f25022" d="M1 1h6.5v6.5H1z" />
+              <path fill="#7fba00" d="M8.5 1H15v6.5H8.5z" />
+              <path fill="#00a4ef" d="M1 8.5h6.5V15H1z" />
+              <path fill="#ffb900" d="M8.5 8.5H15V15H8.5z" />
+            </svg>
+            <span>Microsoft</span>
+          </button>
+        </div> -->
+      </div>
+      } @else {
+      <div id="register-panel" role="tabpanel" aria-labelledby="create-account-tab">
+        <header class="form-heading">
+          <p class="welcome-label">GET STARTED</p>
+          <h2 id="register-heading">Create your account</h2>
+          <p>Set up your DocuMind AI workspace in a few steps.</p>
+        </header>
+
+        <form (submit)="onRegisterSubmit($event)" novalidate>
+          <div class="field-group">
+            <label for="register-name">Full name</label>
+            <div class="input-wrap" [class.invalid]="
+                registrationForm.name().touched() &&
+                registrationForm.name().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="6.5" r="3" stroke="currentColor" stroke-width="1.5" />
+                <path d="M4 17c.5-3 2.5-4.5 6-4.5s5.5 1.5 6 4.5" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+              <input id="register-name" type="text" [formField]="registrationForm.name" placeholder="Your name"
+                autocomplete="name" aria-describedby="register-name-error" [attr.aria-invalid]="
+                  registrationForm.name().touched() &&
+                  registrationForm.name().invalid()
+                " />
+            </div>
+            @if (
+            registrationForm.name().touched() &&
+            registrationForm.name().errors().length > 0
+            ) {
+            <p class="field-error" id="register-name-error" role="alert">
+              {{ registrationForm.name().errors()[0]?.message }}
+            </p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="register-email">Work email</label>
+            <div class="input-wrap" [class.invalid]="
+                registrationForm.email().touched() &&
+                registrationForm.email().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="2.5" y="4" width="15" height="12" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+              <input id="register-email" type="email" [formField]="registrationForm.email" placeholder="you@company.com"
+                autocomplete="email" aria-describedby="register-email-error" [attr.aria-invalid]="
+                  registrationForm.email().touched() &&
+                  registrationForm.email().invalid()
+                " />
+            </div>
+            @if (
+            registrationForm.email().touched() &&
+            registrationForm.email().errors()[0]?.kind === 'required'
+            ) {
+            <p class="field-error" id="register-email-error" role="alert">
+              Enter your email address.
+            </p>
+            } @else if (
+            registrationForm.email().touched() &&
+            registrationForm.email().errors()[0]?.kind === 'email'
+            ) {
+            <p class="field-error" id="register-email-error" role="alert">
+              Enter a valid email address.
+            </p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="register-password">Password</label>
+            <div class="input-wrap password-wrap" [class.invalid]="
+                registrationForm.password().touched() &&
+                registrationForm.password().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M10 12v2" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+              <input id="register-password" [type]="registrationPasswordVisible() ? 'text' : 'password'"
+                [formField]="registrationForm.password" placeholder="Create a password" autocomplete="new-password"
+                aria-describedby="register-password-error" [attr.aria-invalid]="
+                  registrationForm.password().touched() &&
+                  registrationForm.password().invalid()
+                " />
+              <button class="visibility-toggle" type="button"
+                [attr.aria-label]="registrationPasswordVisible() ? 'Hide password' : 'Show password'"
+                [attr.aria-pressed]="registrationPasswordVisible()" (click)="toggleRegistrationPasswordVisibility()">
+                @if (registrationPasswordVisible()) {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 3 17 17M8.2 8.2a2.5 2.5 0 0 0 3.6 3.6M7 4.5A8.8 8.8 0 0 1 10 4c4.2 0 7.3 3.3 8 6-.3 1.2-1.1 2.4-2.2 3.4M5.2 5.2C3.4 6.3 2.4 8 2 10c.7 2.7 3.8 6 8 6 1 0 1.9-.2 2.7-.5"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                } @else {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M2 10s2.8-5.5 8-5.5 8 5.5 8 5.5-2.8 5.5-8 5.5S2 10 2 10Z" stroke="currentColor"
+                    stroke-width="1.5" />
+                  <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                }
+              </button>
+            </div>
+            @if (
+            registrationForm.password().touched() &&
+            registrationForm.password().errors().length > 0
+            ) {
+            <p class="field-error" id="register-password-error" role="alert">
+              {{ registrationForm.password().errors()[0]?.message }}
+            </p>
+            }
+          </div>
+
+          <div class="field-group">
+            <label for="register-password">Confirm Password</label>
+            <div class="input-wrap password-wrap" [class.invalid]="
+                registrationForm.confirmPassword().touched() &&
+                registrationForm.confirmPassword().invalid()
+              ">
+              <svg class="field-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3.5" y="8.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M10 12v2" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
+              <input id="register-password" [type]="confirmPasswordVisible() ? 'text' : 'password'"
+                [formField]="registrationForm.confirmPassword" placeholder="Confirm password"
+                autocomplete="new-password" aria-describedby="register-confirm-password-error" [attr.aria-invalid]="
+                  registrationForm.confirmPassword().touched() &&
+                  registrationForm.confirmPassword().invalid()
+                " />
+              <button class="visibility-toggle" type="button"
+                [attr.aria-label]="confirmPasswordVisible() ? 'Hide password' : 'Show password'"
+                [attr.aria-pressed]="confirmPasswordVisible()" (click)="toggleConfirmPasswordVisibility()">
+                @if (confirmPasswordVisible()) {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 3 17 17M8.2 8.2a2.5 2.5 0 0 0 3.6 3.6M7 4.5A8.8 8.8 0 0 1 10 4c4.2 0 7.3 3.3 8 6-.3 1.2-1.1 2.4-2.2 3.4M5.2 5.2C3.4 6.3 2.4 8 2 10c.7 2.7 3.8 6 8 6 1 0 1.9-.2 2.7-.5"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                } @else {
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M2 10s2.8-5.5 8-5.5 8 5.5 8 5.5-2.8 5.5-8 5.5S2 10 2 10Z" stroke="currentColor"
+                    stroke-width="1.5" />
+                  <circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                }
+              </button>
+            </div>
+            @if (
+            registrationForm.confirmPassword().touched() &&
+            registrationForm.confirmPassword().errors().length > 0
+            ) {
+            <p class="field-error" id="register-confirm-password-error" role="alert">
+              {{ registrationForm.confirmPassword().errors()[0]?.message }}
+            </p>
+            }
+          </div>
+
+          <button class="primary-button" type="submit" [disabled]="isRegisterButtonDisabled()">
+            <span>Create account</span>
+          </button>
+        </form>
+      </div>
+      }
+
+      <p class="support-copy">
+        Need a hand?
+        <a href="mailto:support@documind.ai">Contact support</a>
+      </p>
+    </div>
+  </section>
+</main>
