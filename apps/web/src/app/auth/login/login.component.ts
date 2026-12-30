@@ -10,10 +10,11 @@ import {
   maxLength,
   validate,
 } from '@angular/forms/signals';
-import { RegisterRequest } from '../models/auth.models';
-import { AuthService } from '../auth.service';
-import { ToasterService } from '../../shared/services/toaster.service';
+import { RegisterRequest } from '@documind-ai/shared/models/auth.models';
+import { AuthService } from '@documind-ai/core/services/auth.service';
+import { ToasterService } from '@documind-ai/shared/services/toaster.service';
 import { finalize } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -40,6 +41,8 @@ export class LoginComponent {
   );
 
   private readonly _destroyRef = inject(DestroyRef);
+
+  private readonly _router = inject(Router);
 
   private readonly loginModel = signal({
     email: '',
@@ -120,6 +123,7 @@ export class LoginComponent {
           this.authService.authToken.set(token);
           this.authService.user.set(user);
           this.toasterService.success(message);
+          this._router.navigate(['/dashboard']);
         },
         error: (error: unknown) => {
           this.authService.authToken.set(null);

@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+  color: #17243b;
+}
+
+.page-content h1 {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    flex-direction: column;
+  }
+}
