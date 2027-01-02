@@ -27,3 +27,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model Document
+ * 
+ */
+export type Document = Prisma.DocumentModel

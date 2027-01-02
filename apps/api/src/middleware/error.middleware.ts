@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { AppError } from '../app/app-error';
+import multer from 'multer';
 
 export const errorMiddleware = (
   err: unknown,
@@ -14,6 +15,20 @@ export const errorMiddleware = (
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       message: err.message,
+    });
+  }
+
+  if (err instanceof multer.MulterError) {
+    console.error('Multer error code:', err.code);
+
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({
+        message: 'File size exceeds the 10 MB limit.',
+      });
+    }
+
+    return res.status(400).json({
+      message: 'Invalid file upload.',
     });
   }
 

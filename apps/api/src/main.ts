@@ -7,9 +7,12 @@ import express from 'express';
 import * as path from 'path';
 import { prisma } from './prisma/prisma.service';
 import authRoutes from './auth/auth.routes';
+import dashboardRoutes from './dashboard/dashboard.routes';
+import documentRoutes from './document/document.routes';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { errorMiddleware } from './middleware/error.middleware';
+import { authMiddleware } from './middleware/auth.middleware';
 
 const app = express();
 
@@ -39,6 +42,8 @@ app.get('/api/db-check', async (req, res) => {
 
 // Auth Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/dashboard', authMiddleware, dashboardRoutes);
+app.use('/api/document', authMiddleware, documentRoutes);
 app.use(errorMiddleware);
 
 //routes end here

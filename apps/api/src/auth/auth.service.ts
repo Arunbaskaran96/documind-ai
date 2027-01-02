@@ -16,7 +16,7 @@ const generateAccessToken = (userId: string) => {
     throw new Error('JWT_ACCESS_SECRET is not configured');
   }
 
-  return jwt.sign({ sub: userId }, secret, {
+  return jwt.sign({ id: userId }, secret, {
     expiresIn: '15m',
   });
 };
@@ -118,5 +118,4 @@ export const refreshUser = async (refreshToken: string) => {
   };
 };
 
-export const logoutUser = (refreshToken: string) =>
-  revokeSession(refreshToken);
+export const logoutUser = (refreshToken: string) => revokeSession(refreshToken);

@@ -1,13 +1,20 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "rootDir": "../../",
     "outDir": "../../dist/out-tsc",
     "types": [],
     "paths": {
+      "@org/shared-ui": ["../../shared/src/index.ts"],
       "@documind-ai/core/*": ["./src/app/core/*"],
       "@documind-ai/shared/*": ["./src/app/shared/*"]
     }
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+  "references": [
+    {
+      "path": "../../shared/tsconfig.lib.json"
+    }
+  ]
 }
