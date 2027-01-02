@@ -20,7 +20,6 @@
     "noUncheckedSideEffectImports": false,
     "types": ["node"],
     "paths": {
-      "@org/ui": ["./libs/shared/ui/src/index.ts"],
       "@org/shared-ui": ["./shared/src/index.ts"]
     }
   }

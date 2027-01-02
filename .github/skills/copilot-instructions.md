@@ -72,6 +72,7 @@ documind-ai/
 │   │       ├── types/
 │   │       └── main.ts
 │   └── api-e2e/
+├── shared/                  # Nx shared-ui library, imported as @org/shared-ui
 ├── prisma/
 │   ├── schema.prisma
 │   └── migrations/
@@ -224,6 +225,10 @@ Use Angular best practices:
 - HTTP interceptors for authentication headers and centralized handling.
 - Lazy loading for feature routes.
 - Reusable components for common UI elements.
+- Reuse the Nx `shared-ui` library (`@org/shared-ui`) for cross-app UI when
+  appropriate; keep app-specific shared services under the web application.
+- Use the existing `@openng/ngx-toastr` integration through the shared
+  `ToasterService` for notifications; do not add another notification library.
 
 Keep components focused. Avoid putting API logic and business logic directly into components.
 

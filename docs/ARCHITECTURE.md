@@ -65,6 +65,17 @@ This represents the intended architecture. Some modules are still planned and wi
 
 Technology: Angular 22, TypeScript, SCSS.
 
+Notifications use `@openng/ngx-toastr`. The provider is registered globally with
+top-right positioning, a 3-second default duration, a close button, and duplicate
+prevention. Toast styles are included in the global stylesheet, and application
+code should use the shared `ToasterService` for success, warning, error, and info
+messages.
+
+The Nx `shared-ui` library is rooted at `shared/` and exposed as `@org/shared-ui`.
+Its public exports are defined in `shared/src/index.ts`. This workspace library
+is separate from app-local shared code under `apps/web/src/app/shared/`, such as
+the `ToasterService`.
+
 Responsibilities:
 
 - User interface and navigation.
@@ -95,6 +106,9 @@ apps/web/src/app/
 │   └── pipes/
 └── app.routes.ts
 ```
+
+The `shared-ui` library is currently a scaffolded reusable UI library and is not
+yet imported by the web application.
 
 Guidelines:
 

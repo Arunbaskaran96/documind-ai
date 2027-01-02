@@ -36,6 +36,8 @@ Upload documents, generate summaries, and ask questions about document contents 
 | Frontend       | Angular 22            |
 | Language       | TypeScript            |
 | Styling        | SCSS                  |
+| Notifications  | `@openng/ngx-toastr`  |
+| Shared UI      | Nx `shared-ui` library (`@org/shared-ui`) |
 | Backend        | Node.js, Express      |
 | Database       | PostgreSQL            |
 | ORM            | Prisma 7              |
@@ -53,6 +55,7 @@ documind-ai/
 │   ├── web-e2e/             # Frontend E2E tests
 │   ├── api/                 # Express backend
 │   └── api-e2e/             # Backend E2E tests
+├── shared/                  # Nx shared-ui library
 ├── prisma/
 │   ├── schema.prisma
 │   └── migrations/

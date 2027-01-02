@@ -31,7 +31,7 @@ export const authMiddleware = (
   try {
     const decoded = jwt.verify(token, secret);
 
-    if (typeof decoded === 'string' || typeof decoded.sub !== 'string') {
+    if (typeof decoded === 'string' || typeof decoded.id !== 'string') {
       return res.status(401).json({
         message: 'Unauthorized',
       });
